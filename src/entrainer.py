@@ -27,8 +27,8 @@ def main() -> None:
     df = pd.read_csv("data/abonnes.csv") if os.path.exists("data/abonnes.csv") else generer()
     X_tr, X_te, y_tr, y_te = train_test_split(df[VARIABLES], df.churn, test_size=0.25,
                                               stratify=df.churn, random_state=GRAINE)
-    modele = HistGradientBoostingClassifier(max_depth=4, learning_rate=0.1, max_iter=200,
-                                            random_state=GRAINE).fit(X_tr, y_tr)
+    modele = HistGradientBoostingClassifier(max_depth=4, learning_rate=0.001, max_iter=20,
+                                        random_state=GRAINE).fit(X_tr, y_tr)
     proba = modele.predict_proba(X_te)[:, 1]
     metriques = {
         "auc": round(float(roc_auc_score(y_te, proba)), 4),
